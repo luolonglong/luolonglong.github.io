@@ -6,7 +6,7 @@ export const questions = {
   model: { label: "模型要承担的工作", options: {
     none: "由程序和规则处理",
     one: "只处理一次语义判断",
-    multiple: "参与多个阶段或反复决策"
+    multiple: "多阶段或反复决策"
   }},
   path: { label: "任务路径", options: {
     fixed: "步骤固定，按顺序或单步执行",
@@ -20,8 +20,8 @@ export const questions = {
     no: "暂时没有可复用流程"
   }},
   effect: { label: "业务结果", options: {
-    read: "只读、生成报告或给建议",
-    write: "改业务记录或触发动作"
+    read: "只读、报告或建议",
+    write: "写记录或触发动作"
   }},
   validation: { label: "结果怎样验收", options: {
     automatic: "运行规则或测试",
@@ -33,10 +33,10 @@ export const questions = {
     missing: "写入接口或授权尚未具备"
   }},
   work: { label: "子任务关系", options: {
-    sequential: "存在先后依赖，按顺序推进",
-    parallel: "子任务已知且彼此独立",
-    dynamic: "运行时才能确定子任务",
-    milestones: "跨多个阶段，依赖和假设会变化"
+    sequential: "按先后依赖推进",
+    parallel: "已知子任务可并行",
+    dynamic: "运行时拆子任务",
+    milestones: "长程依赖可能变化"
   }},
   runtime: { label: "运行和恢复要求", options: {
     request: "单次请求内完成",
