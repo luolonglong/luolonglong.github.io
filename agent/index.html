@@ -1,0 +1,36 @@
+---
+layout: default
+title: Agent 工程专栏
+description: 通过方法笔记、案例和选型工具，学习如何把大模型接进可靠的业务系统。
+permalink: /agent/
+---
+<section class="hero">
+  <div class="hero-intro">
+    <h1>Agent 工程专栏</h1>
+    <p>把模型放进真实业务前，先搞清楚每一步谁决策、谁执行，以及怎么验收。</p>
+    <a class="button" href="{{ '/agent/architecture/' | relative_url }}">打开架构选型工具</a>
+  </div>
+  <aside class="process-note" aria-labelledby="agent-column-guide">
+    <h2 id="agent-column-guide">从一个场景开始</h2>
+    <ul>
+      <li>录入任务目标和项目现状</li>
+      <li>比较控制权、权限与恢复要求</li>
+      <li>导出一份可讨论的选型草案</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="recent" aria-labelledby="agent-column-articles">
+  <h2 id="agent-column-articles">方法笔记</h2>
+  <ul class="article-list">
+    {% for post in site.categories.agent %}
+    <li class="article-row">
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.description | escape }}</p>
+      </div>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.minima.date_format }}</time>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

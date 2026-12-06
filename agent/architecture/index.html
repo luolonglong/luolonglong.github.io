@@ -1,0 +1,113 @@
+---
+layout: default
+title: Agent 架构选型
+description: 按业务终态、任务路径、验证与写入边界，生成可解释的 Agent 架构草案。
+permalink: /agent/architecture/
+---
+<link rel="stylesheet" href="{{ '/agent/architecture/lab.css' | relative_url }}">
+<script type="module" src="{{ '/agent/architecture/lab.js' | relative_url }}"></script>
+
+<div class="agent-lab">
+  <div class="lab-intro">
+    <a class="column-link" href="{{ '/agent/' | relative_url }}">Agent 工程专栏</a>
+    <h1>Agent 架构选型</h1>
+    <p>输入一个业务场景，看看下一步该由程序、模型还是人决定，再生成架构草案。</p>
+  </div>
+
+  <div class="lab-scenarios" aria-label="试用示例">
+    <span>试用示例</span>
+    <button type="button" data-preset="extract">票据字段抽取</button>
+    <button type="button" data-preset="analysis">指标异常调查</button>
+    <button type="button" data-preset="refund">退款审核改造</button>
+    <button type="button" data-preset="migration">数据迁移计划</button>
+  </div>
+
+  <noscript><p>需要启用 JavaScript 才能生成方案。你也可以先阅读 <a href="{{ '/articles/agent-architecture-start/' | relative_url }}">架构选型方法笔记</a>。</p></noscript>
+
+  <div class="lab-workspace">
+    <form id="architecture-form" class="lab-form">
+      <fieldset>
+        <legend>业务目标</legend>
+        <div class="lab-fields">
+          <label class="lab-wide">场景名称
+            <input name="name" maxlength="60" placeholder="例如，分析每日营收异常">
+          </label>
+          <label class="lab-wide">怎样才算完成
+            <input name="goal" maxlength="180" placeholder="例如，给出可复核的原因和证据">
+          </label>
+          <label>项目现状
+            <select name="existing"></select>
+          </label>
+          <label>模型要承担的工作
+            <select name="model"></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>决策与执行</legend>
+        <div class="lab-fields">
+          <label class="lab-wide">任务路径
+            <select name="path"></select>
+          </label>
+          <label data-conditional="stableTools" class="lab-wide" hidden>是否已有可复用的固定流程
+            <select name="stableTools"></select>
+          </label>
+          <label>业务结果
+            <select name="effect"></select>
+          </label>
+          <label>结果怎样验收
+            <select name="validation"></select>
+          </label>
+          <label data-conditional="authorization" class="lab-wide" hidden>写入授权和执行入口
+            <select name="authorization"></select>
+          </label>
+          <label>子任务关系
+            <select name="work"></select>
+          </label>
+          <label>运行和恢复要求
+            <select name="runtime"></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="lab-actions">
+        <button class="lab-primary" type="submit">生成选型草案</button>
+        <button class="lab-clear" type="reset">清空</button>
+      </div>
+    </form>
+
+    <section class="lab-result" id="architecture-result" aria-labelledby="decision-title" tabindex="-1">
+      <div class="decision-overview">
+        <p class="decision-kicker">建议起点</p>
+        <h2 id="decision-title">等你选择一个场景</h2>
+        <p id="decision-summary">填写关键条件，或加载一个示例看看推荐结果。</p>
+      </div>
+      <div id="decision-details" class="decision-details" hidden>
+        <section>
+          <h3>依据与待确认项</h3>
+          <ul id="decision-reasons"></ul>
+        </section>
+        <section>
+          <h3>各阶段谁负责</h3>
+          <ol id="decision-stages" class="decision-stages"></ol>
+        </section>
+        <section>
+          <h3>首期交付边界</h3>
+          <p id="decision-boundary"></p>
+        </section>
+        <section>
+          <h3>技术路线与改判条件</h3>
+          <p id="decision-stack"></p>
+          <p id="decision-alternative"></p>
+        </section>
+        <section>
+          <h3>如何验证</h3>
+          <ul id="decision-checks"></ul>
+        </section>
+        <button class="lab-download" type="button" id="export-decision">下载 Markdown</button>
+      </div>
+    </section>
+  </div>
+  <p class="lab-footnote">填写内容只在当前浏览器页面里计算。草案使用可读的规则，可以对照 <a href="{{ '/articles/agent-architecture-start/' | relative_url }}">选型方法</a>，也可以查看 <a href="https://github.com/luolonglong/luolonglong.github.io/tree/main/agent/architecture">源码与许可证</a>。</p>
+</div>

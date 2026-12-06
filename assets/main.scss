@@ -194,3 +194,8 @@ a:focus-visible {
   .hero { padding: 20px; }
   .hero h1 { font-size: 29px; }
 }
+
+@media (max-width: 470px) {
+  .site-header-inner { flex-wrap: wrap; }
+  .site-nav-links { flex-wrap: wrap; row-gap: 8px; }
+}

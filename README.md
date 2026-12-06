@@ -10,3 +10,7 @@
 4. 把更改提交到 `main`，等仓库 **Actions** 页的发布任务跑完，打开网站的「文章」页查看。
 
 固定页面可以直接编辑 `index.html` 和 `about.md`。站名和站点描述在 `_config.yml` 里。
+
+## Agent 工程专栏
+
+[专栏](https://luolonglong.github.io/agent/) 提供方法笔记和 [架构选型工具](https://luolonglong.github.io/agent/architecture/)。工具的开发说明和 MIT 许可证见 [agent/architecture](agent/architecture/)。

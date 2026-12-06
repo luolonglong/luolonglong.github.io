@@ -1,0 +1,150 @@
+.agent-lab {
+  --lab-deep: #19366d;
+  --lab-surface: #f6f8fc;
+  --lab-paper: #fff;
+  --lab-border: #d9e2f1;
+  --lab-text: #18263b;
+  --lab-muted: #4f5f76;
+  color: var(--lab-text);
+}
+
+.agent-lab [hidden] { display: none !important; }
+
+.lab-intro { margin-bottom: 26px; }
+.lab-intro .column-link { font-weight: 650; text-underline-offset: 3px; }
+.lab-intro h1 {
+  margin: 7px 0 9px;
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(34px, 5.3vw, 56px);
+  letter-spacing: -.04em;
+  line-height: 1.22;
+}
+
+.lab-intro p { margin: 0; color: var(--lab-muted); font-size: 17px; }
+
+.lab-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 21px;
+}
+
+.lab-scenarios span {
+  margin-right: 5px;
+  color: var(--lab-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.agent-lab button {
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+  background: var(--lab-paper);
+  color: var(--lab-deep);
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+
+.agent-lab button:hover { border-color: var(--lab-deep); background: #eef3fb; }
+
+.lab-scenarios button[aria-pressed="true"] {
+  border-color: #7592c2;
+  background: #e9f0fc;
+  color: var(--lab-deep);
+  box-shadow: inset 0 -2px #7592c2;
+}
+
+.lab-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.lab-form, .lab-result {
+  min-width: 0;
+  border: 1px solid var(--lab-border);
+  border-radius: 14px;
+  background: var(--lab-paper);
+}
+
+.lab-form { padding: clamp(16px, 2.8vw, 25px); }
+.lab-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.lab-form fieldset + fieldset { margin-top: 20px; padding-top: 0; }
+.lab-form legend { width: 100%; margin-bottom: 13px; padding: 0; font-size: 17px; font-weight: 700; }
+
+.lab-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 11px;
+}
+
+.lab-form label { min-width: 0; display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+.lab-wide { grid-column: 1 / -1; }
+
+.lab-form input, .lab-form select {
+  min-width: 0;
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid #c8d5e9;
+  border-radius: 7px;
+  background: var(--lab-surface);
+  color: var(--lab-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 7px 9px;
+}
+
+.lab-form input::placeholder { color: #63748c; }
+.lab-form :is(input, select):focus { border-color: var(--lab-deep); }
+.agent-lab :is(button, input, select, .lab-result):focus-visible {
+  outline: 2px solid #426eb6;
+  outline-offset: 2px;
+}
+
+.lab-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+.agent-lab .lab-primary { background: var(--lab-deep); border-color: var(--lab-deep); color: #fff; font-weight: 700; }
+.agent-lab .lab-primary:hover { background: #244884; border-color: #244884; }
+
+.lab-result { scroll-margin-top: 16px; }
+.decision-overview {
+  padding: 20px clamp(18px, 3vw, 25px);
+  border-radius: 13px 13px 0 0;
+  background: var(--lab-deep);
+  color: #eef4ff;
+}
+
+.decision-overview p { margin: 0; overflow-wrap: anywhere; }
+.decision-overview .decision-kicker { color: #d4e3ff; font-size: 14px; font-weight: 700; }
+
+.decision-overview h2 {
+  margin: 4px 0 7px;
+  color: #fff;
+  font-size: clamp(21px, 3vw, 29px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.decision-details { padding: 0 clamp(18px, 3vw, 25px) 21px; }
+.decision-details section { padding-block: 14px; border-bottom: 1px solid var(--lab-border); }
+.decision-details h3 { margin: 0 0 6px; font-size: 16px; }
+.decision-details p, .decision-details ul, .decision-details ol { margin-bottom: 0; color: var(--lab-muted); }
+.decision-details p + p { margin-top: 7px; }
+.decision-details li + li { margin-top: 5px; }
+.decision-stages strong { color: var(--lab-deep); }
+.agent-lab .lab-download { margin-top: 16px; font-weight: 700; }
+.lab-footnote { margin-top: 18px; color: var(--lab-muted); font-size: 14px; }
+.lab-footnote a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 780px) {
+  .lab-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 470px) {
+  .lab-fields { grid-template-columns: minmax(0, 1fr); }
+  .lab-intro { margin-bottom: 19px; }
+}
