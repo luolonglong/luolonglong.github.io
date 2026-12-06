@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="frame site-header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">记</span>
+      {{ site.title | escape }}
+    </a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/articles/' | relative_url }}"{% if page.url == '/articles/' %} aria-current="page"{% endif %}>文章</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
+    </nav>
+  </div>
+</header>

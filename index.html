@@ -1,0 +1,24 @@
+---
+layout: default
+description: 整理学过的资料、做过的项目和想明白的问题。
+---
+<section class="hero">
+  <div class="hero-intro">
+    <h1>把学到的，<br>写成自己的理解。</h1>
+    <p>我是 luolonglong。这里记录我学过的东西、做过的尝试，以及从别人的好作品里学到的方法。</p>
+    <a class="button" href="{{ '/articles/' | relative_url }}">浏览文章</a>
+  </div>
+  <aside class="process-note" aria-labelledby="process-title">
+    <h2 id="process-title">一篇笔记怎么写成</h2>
+    <ul>
+      <li>从一个具体问题开始</li>
+      <li>带着自己的例子试一遍</li>
+      <li>写下理解，附上出处</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="recent" aria-labelledby="recent-title">
+  <h2 id="recent-title">最新文章</h2>
+  {% include article-list.html limit=4 %}
+</section>

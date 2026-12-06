@@ -1,0 +1,11 @@
+title: 学习手记
+description: 整理学过的资料、做过的项目和想明白的问题。
+url: "https://luolonglong.github.io"
+lang: zh-CN
+timezone: Asia/Singapore
+theme: minima
+permalink: /articles/:title/
+minima:
+  date_format: "%Y.%m.%d"
+exclude:
+  - README.md

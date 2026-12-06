@@ -1,0 +1,12 @@
+{% assign article_limit = include.limit | default: site.posts.size %}
+<ul class="article-list">
+  {% for post in site.posts limit: article_limit %}
+  <li class="article-row">
+    <div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      <p>{{ post.description | escape }}</p>
+    </div>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.minima.date_format }}</time>
+  </li>
+  {% endfor %}
+</ul>
