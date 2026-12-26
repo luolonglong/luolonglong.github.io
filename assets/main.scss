@@ -199,3 +199,21 @@ a:focus-visible {
   .site-header-inner { flex-wrap: wrap; }
   .site-nav-links { flex-wrap: wrap; row-gap: 8px; }
 }
+
+.post-content .sdd-table {
+  th, td { padding: 9px 10px; border-color: var(--line); }
+  th { background: var(--accent); color: white; }
+  td:first-child { font-weight: bold; }
+  td:nth-child(2) { color: var(--accent-deep); font-weight: bold; }
+  @media (max-width: 720px) {
+    display: block;
+    font-size: 15px;
+    thead, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 1fr 1fr 0.8fr; }
+    th, td { border: none; padding: 8px 5px; }
+    th:last-child, td:last-child { grid-column: 1 / -1; padding-top: 0; }
+    td:last-child { color: var(--muted); border-bottom: 1px solid var(--line); }
+    td:last-child::before { content: "理由 · "; }
+    th:last-child { position: absolute; clip-path: inset(100%); }
+  }
+}
